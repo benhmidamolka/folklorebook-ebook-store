@@ -1,213 +1,194 @@
-# 📝 How to Add README.md to Your GitHub Repository
+# 📚 Folklorebook - E-Book Store
 
-## Quick Steps (5 Minutes)
+An online bookstore management system built with PHP and MySQL, providing a platform for selling books with user-friendly features for both customers and administrators.
 
-### Step 1: Copy README.md to Your Project
+![Project Screenshot](screenshot.png)
 
-1. **Find the README.md file** you downloaded earlier
-2. **Copy it** to your project folder:
+## ✨ Features
+
+### User Features
+- 🔐 User Registration & Authentication
+- 🛒 Shopping Cart Management
+- 📖 Browse & Search Products
+- 👁️ View Product Details
+- 📱 Responsive Design
+
+### Admin Features
+- 📊 Dashboard with Statistics
+- ➕ Add/Update/Delete Products
+- 👥 User Management
+- 📦 Order Management
+- 📈 Sales Overview
+
+## 🛠️ Technologies Used
+
+- **Frontend:** HTML5, CSS3, JavaScript
+- **Backend:** PHP
+- **Database:** MySQL
+- **Icons:** Font Awesome 6.0.0
+- **Server:** XAMPP (Apache + MySQL)
+
+## 📋 Prerequisites
+
+Before you begin, ensure you have the following installed:
+- [XAMPP](https://www.apachefriends.org/download.html) (or any PHP server with MySQL)
+- Web Browser (Chrome, Firefox, etc.)
+- Git
+
+## 🚀 Installation
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/benhmidamolka/folklorebook-ebook-store.git
+cd folklorebook-ebook-store
+```
+
+### 2. Setup Database
+
+1. Start XAMPP and run Apache & MySQL
+2. Open phpMyAdmin (http://localhost/phpmyadmin)
+3. Create a new database named `shop_db`
+4. Import the database schema:
+   - Click on `shop_db`
+   - Go to "Import" tab
+   - Select `database/shop_db.sql` file
+   - Click "Go"
+
+### 3. Configure Database Connection
+
+1. Copy `config.example.php` to `config.php`
+2. Update the database credentials if needed:
+
+```php
+<?php
+$conn = mysqli_connect('localhost','root','','shop_db',3306) or die('connection failed');
+?>
+```
+
+### 4. Setup Project Directory
+
+1. Copy all project files to your XAMPP htdocs folder:
+   ```bash
+   # On Windows
+   C:\xampp\htdocs\folklorebook\
+   
+   # On Mac/Linux
+   /Applications/XAMPP/htdocs/folklorebook/
    ```
-   C:\xampp\htdocs\E-Book-Store-main2\
+
+2. Create the `uploaded_img` directory for product images:
+   ```bash
+   mkdir uploaded_img
    ```
 
-### Step 2: Open Command Prompt
+### 5. Access the Application
 
-Press `Windows Key + R`, type `cmd`, press Enter
-
-### Step 3: Navigate to Your Project
-
-```cmd
-cd C:\xampp\htdocs\E-Book-Store-main2
+Open your browser and navigate to:
+```
+http://localhost/folklorebook/
 ```
 
-### Step 4: Add README to Git
+## 📁 Project Structure
 
-```cmd
-git add README.md
+```
+folklorebook-ebook-store/
+├── css/
+│   ├── style.css
+│   └── admin_style.css
+├── js/
+│   ├── script.js
+│   └── admin_script.js
+├── images/
+│   └── (static images)
+├── uploaded_img/
+│   └── (product images)
+├── database/
+│   └── shop_db.sql
+├── about.php
+├── admin_header.php
+├── admin_orders.php
+├── admin_page.php
+├── admin_products.php
+├── admin_update_product.php
+├── admin_users.php
+├── cart.php
+├── config.php
+├── footer.php
+├── header.php
+├── home.php
+├── login.php
+├── logout.php
+├── register.php
+├── shop.php
+├── view_page.php
+└── README.md
 ```
 
-### Step 5: Commit the Change
+## 👤 Default Admin Credentials
 
-```cmd
-git commit -m "Add README documentation"
+After importing the database, you can create an admin account by:
+1. Register a new account
+2. Manually update the `user_type` to 'admin' in the database
+
+Or insert directly in phpMyAdmin:
+```sql
+INSERT INTO `users` (`name`, `email`, `password`, `user_type`) 
+VALUES ('Admin', 'admin@example.com', MD5('admin123'), 'admin');
 ```
 
-### Step 6: Push to GitHub
+**Login credentials:**
+- Email: admin@example.com
+- Password: admin123
 
-```cmd
-git push
-```
+⚠️ **Change these credentials immediately after first login!**
 
-### Step 7: Verify
+## 🔒 Security Notes
 
-1. Go to: https://github.com/benhmidamolka/folklorebook-ebook-store
-2. Refresh the page
-3. You should see the README.md displayed beautifully! ✨
+- Passwords are hashed using MD5 (consider upgrading to bcrypt/password_hash)
+- Keep `config.php` out of version control
+- Never commit real database credentials
+- Validate and sanitize all user inputs
+- Use prepared statements to prevent SQL injection
+
+## 🐛 Known Issues
+
+- MD5 hashing should be upgraded to more secure methods
+- Some SQL queries are vulnerable to injection (need to use prepared statements)
+- File upload validation needs enhancement
+
+## 🔄 Future Enhancements
+
+- [ ] Payment gateway integration
+- [ ] Email notifications
+- [ ] Advanced search and filtering
+- [ ] User reviews and ratings
+- [ ] Order tracking system
+- [ ] Wishlist functionality
+- [ ] PDF invoice generation
+
+## 👥 Authors
+
+- **Molka** - Developer
+- **Sahar** - Developer
+
+## 📞 Contact
+
+- Email: molka.29@gmail.com
+- Phone: +216 98452169, +216 50415333
+
+## 📄 License
+
+This project is open source and available under the [MIT License](LICENSE).
+
+## 🙏 Acknowledgments
+
+- Font Awesome for icons
+- XAMPP for local development environment
+- All contributors and testers
 
 ---
 
-## Alternative: Add README Directly on GitHub Website
+⭐ If you find this project useful, please consider giving it a star!
 
-If you prefer using the website:
-
-### Step 1: Go to Your Repository
-https://github.com/benhmidamolka/folklorebook-ebook-store
-
-### Step 2: Click "Add file" → "Create new file"
-
-### Step 3: Name the File
-Type: `README.md`
-
-### Step 4: Copy Content
-Open the README.md file you downloaded and copy ALL the content.
-
-### Step 5: Paste Content
-Paste it in the GitHub editor.
-
-### Step 6: Commit
-- Scroll down
-- Commit message: "Add README documentation"
-- Click **Commit new file**
-
-Done! ✅
-
----
-
-## Want to Edit/Update README Later?
-
-### Option 1: Edit Locally
-1. Open `README.md` in your text editor
-2. Make changes
-3. Save file
-4. Run:
-```cmd
-cd C:\xampp\htdocs\E-Book-Store-main2
-git add README.md
-git commit -m "Update README"
-git push
-```
-
-### Option 2: Edit on GitHub
-1. Go to your repository
-2. Click on `README.md`
-3. Click the ✏️ (pencil) icon
-4. Make changes
-5. Scroll down → Commit changes
-
----
-
-## README.md Already Exists?
-
-If you already have a README and want to update it:
-
-```cmd
-cd C:\xampp\htdocs\E-Book-Store-main2
-
-# Replace the old README with new one
-# (Copy new README.md to folder first)
-
-git add README.md
-git commit -m "Update README with complete documentation"
-git push
-```
-
----
-
-## Customize Your README
-
-You can customize the README.md file before uploading:
-
-### Things to Update:
-1. **Project name** (if you want different name)
-2. **Your name** in Authors section
-3. **Contact information**
-4. **Add screenshots** (optional)
-5. **Features list** (add/remove as needed)
-6. **Repository links** (if you named it differently)
-
-### How to Add Screenshot:
-
-1. Take a screenshot of your project running
-2. Save as `screenshot.png`
-3. Put it in: `C:\xampp\htdocs\E-Book-Store-main2\`
-4. Upload both files:
-```cmd
-git add README.md screenshot.png
-git commit -m "Add README and screenshot"
-git push
-```
-
----
-
-## Troubleshooting
-
-### Problem: "File not found"
-**Solution:** Make sure README.md is in the root folder:
-```
-C:\xampp\htdocs\E-Book-Store-main2\README.md
-```
-
-### Problem: "Nothing to commit"
-**Solution:** 
-- Check if README.md already exists
-- Make sure you made changes to the file
-- Run `git status` to see current state
-
-### Problem: "Authentication failed"
-**Solution:** Use your Personal Access Token as password
-
-### Problem: README doesn't display nicely
-**Solution:** 
-- Make sure file is named exactly `README.md` (case-sensitive)
-- Check the file extension is `.md` not `.txt`
-- Wait a few seconds and refresh the page
-
----
-
-## What Should Be in README?
-
-A good README includes:
-- ✅ Project title and description
-- ✅ Screenshots (optional but recommended)
-- ✅ Features list
-- ✅ Installation instructions
-- ✅ Usage guide
-- ✅ Technologies used
-- ✅ Your contact info
-- ✅ License
-
-**Good news:** The README.md I created has all of this! 🎉
-
----
-
-## Quick Checklist
-
-- [ ] Downloaded README.md file
-- [ ] Copied to `C:\xampp\htdocs\E-Book-Store-main2\`
-- [ ] Opened Command Prompt
-- [ ] Navigated to project folder
-- [ ] Ran `git add README.md`
-- [ ] Ran `git commit -m "Add README"`
-- [ ] Ran `git push`
-- [ ] Checked on GitHub website
-- [ ] README displays correctly
-
----
-
-## Example Commands (Copy & Paste)
-
-```cmd
-cd C:\xampp\htdocs\E-Book-Store-main2
-git add README.md
-git commit -m "Add comprehensive README documentation"
-git push
-```
-
-That's it! Your repository will now have a professional README! 🚀
-
----
-
-Need help? Check:
-- HOW_TO_REUPLOAD.md for more Git commands
-- START_HERE.md for complete setup guide
-- GITHUB_UPLOAD_GUIDE.md for detailed instructions
+**Note:** This is a student/learning project. For production use, implement proper security measures and best practices.
